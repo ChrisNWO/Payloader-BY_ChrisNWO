@@ -1,0 +1,14 @@
+{
+    "titleId": "PAYL00002",
+    "applicationCategoryType": 65536,
+    "deeplinkUri": "http://127.0.0.1:8085/",
+    "localizedParameters": {
+        "defaultLanguage": "ru-RU",
+        "ru-RU": {
+            "titleName": "Payloader BY_ChrisNWO"
+        },
+        "en-US": {
+            "titleName": "Payloader BY_ChrisNWO"
+        }
+    }
+}

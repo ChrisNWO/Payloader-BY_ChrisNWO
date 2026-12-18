@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payloader BY_ChrisNWO</title>
+<!-- Payloader BY_ChrisNWO 3.0 — web UI served by the payload itself (127.0.0.1:8085) -->
+<style>
+:root{--bg:#070707;--bg2:#0e0d0b;--panel:#14120e;--panel2:#1d1a13;--acc:#d4af37;--hi:#f6dc8a;--dk:#7a6220;--sel:#2b2414;--text:#f3ecd8;--dim:#8e8670;--faint:#4a4535;--ok:#7ed37f;--err:#e2614f;--warn:#f0b24a}
+*{box-sizing:border-box}
+html,body{margin:0;background:linear-gradient(180deg,var(--bg2),var(--bg));color:var(--text);font:18px/1.35 "DejaVu Sans",Arial,sans-serif;min-height:100%}
+a{color:var(--hi)}
+header{display:flex;align-items:center;gap:22px;padding:18px 28px 10px;border-bottom:2px solid var(--dk);background:var(--bg)}
+.logo{width:62px;height:62px;border:3px solid var(--acc);display:flex;align-items:center;justify-content:center;font-weight:bold;color:var(--hi);font-size:22px;outline:2px solid var(--dk);outline-offset:-10px}
+.brand h1{margin:0;font-size:40px;letter-spacing:3px;color:var(--acc);text-shadow:2px 2px 0 var(--dk)}
+.brand .by{color:var(--hi);font-weight:bold;letter-spacing:1px}
+.brand .sub{color:var(--dim);font-size:15px}
+.spacer{flex:1}
+.pill{border:2px solid var(--dk);background:var(--panel);padding:8px 14px;color:var(--hi);font-size:16px}
+.pill i{display:inline-block;width:11px;height:11px;background:var(--ok);margin-right:8px}
+nav{display:flex;gap:4px;padding:10px 20px 0;flex-wrap:wrap;background:var(--bg)}
+nav button{background:none;border:0;border-bottom:4px solid transparent;color:var(--dim);font-size:19px;padding:12px 18px;cursor:pointer}
+nav button.on{color:var(--hi);border-bottom-color:var(--acc);background:linear-gradient(var(--panel2),var(--sel))}
+main{padding:20px 28px 140px}
+button.b,select,input{font:inherit;color:var(--text);background:var(--panel2);border:2px solid var(--dk);padding:9px 16px;cursor:pointer}
+button.b:hover,button.b:focus,select:focus,input:focus{border-color:var(--acc);outline:0;color:var(--hi)}
+button.b.gold{background:var(--sel);border-color:var(--acc);color:var(--hi)}
+button.b.red{border-color:#7a2b22;color:#f3b0a6}
+button.b.sm{padding:5px 10px;font-size:15px}
+input[type=number]{width:110px}
+input[type=checkbox]{width:24px;height:24px;vertical-align:middle}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:2px solid var(--faint);padding:6px 14px;color:var(--dim);cursor:pointer;background:none;font:inherit}
+.chip.on{border-color:var(--acc);background:var(--sel);color:var(--hi)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--panel);border:2px solid var(--panel2);cursor:pointer;position:relative;min-height:220px;display:flex;flex-direction:column}
+.card:hover,.card:focus{border-color:var(--acc);outline:0}
+.cv{height:130px;background:linear-gradient(var(--panel2),var(--bg));display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cv img{width:100%;height:100%;object-fit:cover}
+.cv .ini{width:72px;height:72px;border:3px solid var(--dk);display:flex;align-items:center;justify-content:center;font-size:36px;color:var(--acc)}
+.card .t{padding:10px 12px 2px;color:var(--text);font-weight:bold;word-break:break-word}
+.card .m{padding:0 12px 10px;color:var(--dim);font-size:15px}
+.badges{position:absolute;top:6px;left:6px;display:flex;gap:4px}
+.bd{background:#000c;border:1px solid var(--dk);color:var(--hi);font-size:14px;padding:1px 6px}
+.bd.w{color:var(--warn);border-color:var(--warn)}
+.bd.ok{color:var(--ok);border-color:var(--ok)}
+.card.run{border-color:var(--ok)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:9px 10px;border-bottom:1px solid var(--panel2);text-align:left;vertical-align:middle}
+th{color:var(--faint);font-weight:normal}
+tr:hover td{background:#ffffff08}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:var(--panel);border:2px solid var(--dk);padding:16px 22px}
+.box h3{margin:0 0 12px;color:var(--hi);font-weight:normal;border-bottom:1px solid var(--dk);padding-bottom:8px}
+.kv{display:flex;justify-content:space-between;padding:6px 0;color:var(--dim)}
+.kv b{color:var(--text);font-weight:normal;text-align:right}
+.bar{height:14px;background:var(--panel2);border:1px solid var(--dk);margin:4px 0 12px}
+.bar div{height:100%;background:var(--acc)}
+.dim{color:var(--dim)} .faint{color:var(--faint)} .ok{color:var(--ok)} .err{color:var(--err)} .warn{color:var(--warn)} .gold{color:var(--acc)}
+.log div{padding:4px 0;border-bottom:1px solid #ffffff08;font-family:monospace;font-size:16px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 0;border-bottom:1px solid var(--panel2)}
+.set .h{color:var(--faint);font-size:15px}
+#ov{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:50}
+#ov .dlg{background:var(--panel);border:3px solid var(--acc);outline:1px solid var(--dk);outline-offset:-10px;padding:26px 30px;max-width:900px;width:92%;max-height:90vh;overflow:auto}
+#ov h2{margin:0 0 6px;color:var(--hi);font-weight:normal}
+#toasts{position:fixed;top:14px;right:14px;z-index:60;display:flex;flex-direction:column;gap:8px;max-width:520px}
+.toast{background:var(--panel2);border-left:6px solid var(--ok);padding:12px 16px;box-shadow:0 4px 20px #000}
+.toast.e{border-left-color:var(--err)}
+#chainbar{position:fixed;left:0;right:0;bottom:0;background:var(--sel);border-top:2px solid var(--acc);padding:14px 28px;display:none;z-index:40}
+#chainbar .p{height:6px;background:var(--panel2);margin-top:8px}
+#chainbar .p div{height:100%;background:var(--acc);width:0}
+footer{position:fixed;left:0;right:0;bottom:0;padding:10px 28px;color:var(--faint);font-size:14px;background:var(--bg);border-top:1px solid var(--panel2)}
+.det{display:flex;gap:24px;flex-wrap:wrap}
+.det .cvb{width:420px;max-width:100%;height:236px;background:var(--bg);border:1px solid var(--dk);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.det .cvb img{max-width:100%;max-height:100%}
+.empty{border:2px dashed var(--dk);padding:50px;text-align:center;color:var(--dim)}
+@media(max-width:900px){.cards2{grid-template-columns:1fr}.brand h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">PL</div>
+  <div class="brand"><h1>PAYLOADER</h1><div><span class="by">BY_ChrisNWO</span> <span class="sub" id="ver"></span></div></div>
+  <div class="spacer"></div>
+  <button class="b" onclick="act('show')" title="Открыть экранный интерфейс с управлением геймпадом">Экран + геймпад</button>
+  <div class="pill" id="pill"><i></i>ОФЛАЙН · 127.0.0.1</div>
+</header>
+<nav id="nav"></nav>
+<main id="main"><div class="empty">Загрузка…</div></main>
+<div id="chainbar"><div class="row" style="margin:0"><b id="chmsg" style="flex:1"></b>
+  <button class="b sm" onclick="act('chain_skip')">Не ждать</button>
+  <button class="b sm red" onclick="act('chain_abort')">Прервать</button></div>
+  <div class="p"><div id="chp"></div></div></div>
+<footer id="foot"></footer>
+<div id="ov"><div class="dlg" id="dlg"></div></div>
+<div id="toasts"></div>
+<script>
+"use strict";
+var S=null,TAB=localStorage.getItem('pl_tab')||'lib',FILTER='all',SORT='name',Q='',PROCS=[],SYS=null,LOG=[];
+var TABS=[['lib','Библиотека'],['cat','Каталог'],['clean','Очистка'],['usb','USB / Импорт'],['auto','Автозагрузка'],['proc','Процессы'],['sys','Система'],['log','Журнал'],['set','Настройки']];
+var THEMES=[{acc:'#d4af37',hi:'#f6dc8a',dk:'#7a6220',sel:'#2b2414',panel:'#14120e',panel2:'#1d1a13',text:'#f3ecd8',dim:'#8e8670',faint:'#4a4535',bg:'#070707',bg2:'#0e0d0b'},
+ {acc:'#c3c8cf',hi:'#f2f4f7',dk:'#5c626a',sel:'#24282d',panel:'#121416',panel2:'#1a1d21',text:'#eceef2',dim:'#878c94',faint:'#42464c',bg:'#060708',bg2:'#0c0d0f'},
+ {acc:'#cd7f32',hi:'#f2b27a',dk:'#6e4019',sel:'#2c1b10',panel:'#16100c',panel2:'#201711',text:'#f3e4d4',dim:'#927b67',faint:'#4c3b2e',bg:'#070504',bg2:'#0e0a08'}];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function qs(o){var a=[];for(var k in o)if(o[k]!==undefined)a.push(encodeURIComponent(k)+'='+encodeURIComponent(o[k]));return a.join('&')}
+var HDR={'X-Payloader-Request':'1'};
+function api(p){return fetch(p,{cache:'no-store',headers:HDR}).then(function(r){return r.json()})}
+function toast(m,ok){var d=document.createElement('div');d.className='toast'+(ok?'':' e');d.textContent=m;$('toasts').appendChild(d);setTimeout(function(){d.remove()},4500)}
+function size(n){return n>=1048576?(n/1048576).toFixed(1)+' МБ':Math.ceil(n/1024)+' КБ'}
+function bytes(n){return n>=1073741824?(n/1073741824).toFixed(1)+' ГБ':n>=1048576?(n/1048576).toFixed(1)+' МБ':Math.ceil(n/1024)+' КБ'}
+function when(t){if(!t)return'никогда';var d=new Date(t*1000);function z(x){return(x<10?'0':'')+x}return z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()+' '+z(d.getHours())+':'+z(d.getMinutes())}
+function portName(p){return p?String(p):'авто 9020→9021'}
+function theme(i){var t=THEMES[i]||THEMES[0],r=document.documentElement.style;for(var k in t)r.setProperty('--'+k,t[k])}
+function act(a,o,cb){o=o||{};o.a=a;return api('/api/do?'+qs(o)).then(function(r){if(r.msg)toast(r.msg,r.ok);if(cb)cb(r);return load()}).catch(function(){toast('Payloader не отвечает',0)})}
+function dlg(html){$('dlg').innerHTML=html;$('ov').style.display='flex';var f=$('dlg').querySelector('button,input,select');if(f)f.focus()}
+function closeDlg(){$('ov').style.display='none'}
+function confirmDlg(title,text,yes,fn){dlg('<h2>'+esc(title)+'</h2><p class="warn">'+esc(text||'')+'</p><div class="row"><button class="b" onclick="closeDlg()">Отмена</button><button class="b gold" id="yes">'+esc(yes)+'</button></div>');$('yes').onclick=function(){closeDlg();fn()}}
+function load(){return api('/api/state').then(function(s){S=s;theme(s.cfg.theme);render()}).catch(function(){$('main').innerHTML='<div class="empty">Payloader не отвечает на 127.0.0.1:8085.<br>Отправьте Payloader_BY_ChrisNWO.elf ещё раз.</div>'})}
+function setTab(t){TAB=t;localStorage.setItem('pl_tab',t);render();if(t=='cat')loadCat();if(t=='clean'&&!CLEAN&&!CLEANBUSY)cleanScan();if(t=='sys')loadDisk();if(t=='proc')loadProcs();if(t=='sys')loadSys();if(t=='log')loadLog()}
+function render(){
+  if(!S)return;
+  $('ver').textContent='офлайн-менеджер нагрузок v'+S.version+(S.build?' · сборка '+S.build:'');
+  $('pill').innerHTML='<i></i>ВЕБ · '+esc(S.web_url.replace('http://',''))+' · загрузчик '+esc(portName(S.cfg.port_elf));
+  $('nav').innerHTML=TABS.map(function(t){return '<button class="'+(t[0]==TAB?'on':'')+'" onclick="setTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('');
+  $('foot').textContent=S.status||'';
+  var f={lib:rLib,cat:rCat,clean:rClean,usb:rUsb,auto:rAuto,proc:rProc,sys:rSys,log:rLog,set:rSet}[TAB]||rLib;
+  $('main').innerHTML=f();
+  chainUI(S.chain);
+  cleanTot();
+}
+/* ---------------- library ---------------- */
+var VIEW=[];
+function rLib(){
+  var L=S.lib,cats=['all','fav','recent','dups'].concat(S.cats.map(function(c){return 'c:'+c}));
+  var names={all:'Все',fav:'Избранное',recent:'Недавние',dups:'Дубли'};
+  VIEW=L.filter(function(it){
+    if(FILTER=='fav'&&!it.fav)return false;
+    if(FILTER=='recent'&&S.recent.indexOf(it.path)<0)return false;
+    if(FILTER=='dups'&&!it.dup)return false;
+    if(FILTER.indexOf('c:')==0&&it.cat!=FILTER.slice(2))return false;
+    if(Q&&(it.title+' '+it.name+' '+it.desc).toLowerCase().indexOf(Q.toLowerCase())<0)return false;
+    return true});
+  VIEW.sort(function(a,b){
+    if(FILTER=='recent')return S.recent.indexOf(a.path)-S.recent.indexOf(b.path);
+    if(FILTER=='dups'&&a.crc!=b.crc)return a.crc<b.crc?-1:1;
+    if(SORT=='count'&&a.count!=b.count)return b.count-a.count;
+    if(SORT=='last'&&a.last!=b.last)return b.last-a.last;
+    if(a.internal!=b.internal)return b.internal-a.internal;
+    return a.title.toLowerCase()<b.title.toLowerCase()?-1:1});
+  var h='<div class="row">'+cats.map(function(c){return '<button class="chip'+(c==FILTER?' on':'')+'" onclick="FILTER=\''+esc(c).replace(/\\/g,'')+'\';render()">'+esc(names[c]||c.slice(2))+'</button>'}).join('')+'</div>';
+  h+='<div class="row"><input id="q" placeholder="Поиск по названию и описанию" value="'+esc(Q)+'" oninput="Q=this.value;rLibGrid()" style="flex:1;min-width:260px">'+
+     '<select onchange="SORT=this.value;render()"><option value="name"'+(SORT=='name'?' selected':'')+'>По имени</option><option value="count"'+(SORT=='count'?' selected':'')+'>По частоте</option><option value="last"'+(SORT=='last'?' selected':'')+'>По последнему запуску</option></select>'+
+     '<button class="b" onclick="act(\'rescan\')">Обновить</button><button class="b gold" onclick="upDlg()">⇪ Загрузить с ПК</button><span class="dim">'+VIEW.length+' из '+L.length+'</span></div>';
+  h+='<div id="libgrid">'+libGrid()+'</div>';
+  return h}
+function rLibGrid(){var g=$('libgrid');if(!g)return;var q=Q;render();var i=$('q');if(i){i.focus();i.setSelectionRange(q.length,q.length)}}
+function cover(it){return it.cover?'<img loading="lazy" src="/cover?p='+encodeURIComponent(it.path)+'">':'<div class="ini">'+esc(it.title.charAt(0).toUpperCase())+'</div>'}
+function libGrid(){
+  if(!VIEW.length)return '<div class="empty">'+(S.lib.length?'Ничего не найдено':'Библиотека пуста. Импортируйте нагрузки с USB или положите .elf/.bin в /data/payloader/payloads')+'</div>';
+  return '<div class="grid">'+VIEW.map(function(it,i){
+    return '<div class="card'+(it.run?' run':'')+'" tabindex="0" onclick="libOpen('+i+')"><div class="badges">'+(it.run?'<span class="bd ok">✓ работает</span>':'')+(it.fav?'<span class="bd">★</span>':'')+(it.auto?'<span class="bd">A</span>':'')+(it.dup?'<span class="bd w">≡</span>':'')+'</div>'+
+      '<div class="cv">'+cover(it)+'</div><div class="t">'+esc(it.title)+'</div><div class="m">'+esc(it.cat)+(it.count?' · '+it.count+' зап.':'')+' · '+size(it.size)+'</div></div>'}).join('')+'</div>'}
+function catOptions(cur){var a=[''].concat(S.stdcats);S.cats.forEach(function(c){if(a.indexOf(c)<0)a.push(c)});
+  return a.map(function(c){return '<option value="'+esc(c)+'"'+(c==cur?' selected':'')+'>'+(c?esc(c):'Авто')+'</option>'}).join('')}
+function libOpen(i){var it=VIEW[i];if(!it)return;var P=S.profiles[S.active];
+  var srcn=['общий','из описания','вручную'][it.portsrc];
+  dlg('<div class="det"><div class="cvb">'+(it.cover?'<img src="/cover?p='+encodeURIComponent(it.path)+'">':'<div class="faint">нет обложки</div>')+'</div>'+
+  '<div style="flex:1;min-width:300px"><h2>'+esc(it.title)+'</h2><div class="gold">'+esc(it.cat)+(it.catsrc==0?' <span class="faint">(авто)</span>':'')+'</div>'+
+  '<div class="dim">'+esc([it.version?'v'+it.version:'',it.author].filter(Boolean).join(' · '))+'</div>'+
+  '<p>'+(esc(it.desc)||'<span class="faint">Описание: положите рядом файл '+esc(it.name.replace(/\.[^.]*$/,''))+'.json</span>')+'</p>'+
+  '<div class="dim">Запусков: '+it.count+' · '+when(it.last)+'<br>Отправляется в загрузчик :'+esc(portName(it.port))+' ('+srcn+')<br>'+
+  (it.wait_port||it.wait_proc?'Признак работы: '+esc(it.wait_proc?'процесс '+it.wait_proc:'')+(it.wait_port?' порт '+it.wait_port:'')+'<br>':'')+
+  esc(it.src)+' · '+size(it.size)+' · CRC32 '+it.crc+(it.dup?'<br><span class="warn">≡ Дубликат: '+esc(it.dup)+'</span>':'')+'</div></div></div>'+
+  '<div class="row" style="margin-top:18px"><button class="b gold" onclick="launch('+i+')">Запустить</button><button class="b" onclick="closeDlg();act(\'fav\',{path:VIEW['+i+'].path})">'+(it.fav?'Убрать из избранного':'★ В избранное')+'</button>'+
+  '<button class="b" onclick="closeDlg();act(\'auto_add\',{path:VIEW['+i+'].path})">В профиль «'+esc(P.name)+'»</button>'+
+  '<button class="b red" onclick="delItem('+i+')">Удалить</button><button class="b" onclick="closeDlg()">Закрыть</button></div>'+
+  '<h3 class="gold" style="font-weight:normal">Свойства</h3><div class="row">Куда отправить (порт загрузчика, не порт самой нагрузки) <select id="pp"><option value="0">Авто ('+esc(portName(S.cfg.port_elf))+')</option><option value="9020">9020 OnionHEN</option><option value="9021">9021 elfldr</option><option value="-1">Свой…</option></select>'+
+  '<input type="number" id="ppn" min="1" max="65535" value="'+(it.userport||'')+'" style="display:none"></div>'+
+  '<div class="row">Категория <select id="pc">'+catOptions(it.usercat)+'</select> или своя <input id="pct" placeholder="название" style="width:220px"></div>'+
+  '<button class="b gold" onclick="saveProps('+i+')">Сохранить свойства</button>');
+  var pp=$('pp');pp.value=[0,9020,9021].indexOf(it.userport)>=0?String(it.userport):'-1';if(pp.value=='-1')$('ppn').style.display='';
+  pp.onchange=function(){$('ppn').style.display=pp.value=='-1'?'':'none'}}
+function saveProps(i){var it=VIEW[i],p=$('pp').value=='-1'?($('ppn').value||0):$('pp').value,c=$('pct').value.trim()||$('pc').value;closeDlg();act('pref',{path:it.path,port:p,cat:c})}
+function launch(i,force){var it=VIEW[i];closeDlg();api('/api/do?'+qs({a:'launch',path:it.path,force:force?1:0})).then(function(r){
+  if(r.confirm){confirmDlg(it.title+' — уже работает или конфликт',r.confirm,'Запустить всё равно',function(){launch(i,1)});return}
+  toast(r.msg,r.ok);load()})}
+function delItem(i){var it=VIEW[i];closeDlg();confirmDlg('Удалить '+it.name+'?',it.auto?'Нагрузка используется в автозагрузке':'','Удалить безвозвратно',function(){act('delete',{path:it.path})})}
+/* ---------------- payload catalog ---------------- */
+var CAT=null,CATF='all',CATSRC=-1,CATQ='',ICONS={},ICONS_ASKED={},catTimer=null;
+function loadCat(){return api('/api/catalog').then(function(c){CAT=c;
+  c.sources.forEach(function(s){if(s.icons&&!ICONS_ASKED[s.url]){ICONS_ASKED[s.url]=1;
+    fetch('/api/cat_icons?s='+s.i,{headers:HDR}).then(function(r){return r.json()}).then(function(j){ICONS[s.url]=(j&&j.icons)||{};if(TAB=='cat')catGridOnly()}).catch(function(){})}});
+  if(TAB=='cat')catGridOnly();
+  if(c.job.running&&!catTimer)catTimer=setInterval(function(){loadCat().then(function(){if(!CAT.job.running){clearInterval(catTimer);catTimer=null;if(CAT.job.msg)toast(CAT.job.msg,CAT.job.msg_ok);load()}})},1000)})}
+function catIcon(it){var s=CAT.sources[it.src],m=s&&ICONS[s.url],u=m&&it.icon_key&&m[it.icon_key];
+  if(typeof u=='string'&&/^data:image\/(png|jpeg|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(u)&&u.length<=12288)return '<img loading="lazy" src="'+u+'" style="object-fit:contain;padding:14px">';
+  return '<div class="ini">'+esc((it.name||'?').charAt(0).toUpperCase())+'</div>'}
+function catView(){if(!CAT)return [];return CAT.items.filter(function(it){
+  if(CATSRC>=0&&it.src!=CATSRC)return false;
+  if(CATF=='inst'&&!(it.state==1||it.state==2))return false;
+  if(CATF=='upd'&&it.state!=2)return false;
+  if(CATF.indexOf('c:')==0&&it.category!=CATF.slice(2))return false;
+  if(CATQ&&(it.name+' '+it.desc+' '+it.author+' '+it.filename).toLowerCase().indexOf(CATQ.toLowerCase())<0)return false;
+  return true})}
+var CATV=[];
+function stBadge(it){if(it.queued)return '<span class="bd">в очереди</span>';
+  return it.state==1?'<span class="bd" style="color:var(--ok);border-color:var(--ok)">✓ установлено</span>':it.state==2?'<span class="bd w">⬆ обновление</span>':it.state==3?'<span class="bd">есть в библиотеке</span>':''}
+function catGrid(){CATV=catView();
+  if(!CAT.items.length)return '<div class="empty">'+(CAT.job.running?'Загружаю каталог…':(CAT.sources.length?'Каталог пуст или не загружен. Нажмите «Обновить каталог» (нужен интернет на консоли).':'Нет источников. Добавьте источник ниже.'))+'</div>';
+  if(!CATV.length)return '<div class="empty">Ничего не найдено</div>';
+  return '<div class="grid">'+CATV.map(function(it,i){return '<div class="card" tabindex="0" onclick="catOpen('+i+')"><div class="badges">'+stBadge(it)+'</div><div class="cv">'+catIcon(it)+'</div>'+
+    '<div class="t">'+esc(it.name)+'</div><div class="m">'+esc(it.version||'')+' · '+esc(it.category)+(it.author?' · '+esc(it.author):'')+'</div></div>'}).join('')+'</div>'}
+function catGridOnly(){var g=$('catgrid');if(!g){if(TAB=='cat')render();return}g.innerHTML=catGrid();var j=$('catjob');if(j)j.innerHTML=catJob()}
+function catJob(){var j=CAT.job;if(!j.running)return j.msg?'<span class="'+(j.msg_ok?'ok':'err')+'">'+esc(j.msg)+'</span>':'';
+  var pc=j.total>0?Math.min(100,Math.round(j.done*100/j.total)):0;
+  return '<div class="box" style="padding:10px 16px"><div class="row" style="margin:0"><b style="flex:1">'+esc(j.label||'…')+(j.queue?' <span class="dim">(ещё в очереди: '+j.queue+')</span>':'')+'</b><span class="dim">'+(j.total>0?bytes(j.done)+' из '+bytes(j.total):j.done?bytes(j.done):'')+'</span>'+
+    '<button class="b sm red" onclick="act(\'cat_cancel\',{},loadCat)">Отмена</button></div><div class="bar" style="margin:8px 0 0"><div style="width:'+pc+'%"></div></div></div>'}
+function catAge(a){return a<0?'не загружался':a<120?'только что':a<7200?Math.round(a/60)+' мин назад':Math.round(a/3600)+' ч назад'}
+function rCat(){
+  if(!CAT){loadCat();return '<div class="empty">Загрузка каталога…</div>'}
+  var cats=[];CAT.items.forEach(function(it){if(cats.indexOf(it.category)<0)cats.push(it.category)});cats.sort();
+  var chips=[['all','Все'],['inst','Установленные'],['upd','Обновления'+(CAT.updates?' ('+CAT.updates+')':'')]].concat(cats.map(function(c){return ['c:'+c,c]}));
+  var h='<div class="row">'+chips.map(function(c){return '<button class="chip'+(c[0]==CATF?' on':'')+'" onclick="CATF=this.dataset.f;render()" data-f="'+esc(c[0])+'">'+esc(c[1])+'</button>'}).join('')+'</div>';
+  h+='<div class="row"><input id="cq" placeholder="Поиск в каталоге" value="'+esc(CATQ)+'" oninput="CATQ=this.value;catGridOnly()" style="flex:1;min-width:240px">'+
+    (CAT.sources.length>1?'<select onchange="CATSRC=+this.value;render()"><option value="-1">Все источники</option>'+CAT.sources.map(function(s){return '<option value="'+s.i+'"'+(s.i==CATSRC?' selected':'')+'>'+esc(s.name||s.url)+'</option>'}).join('')+'</select>':'')+
+    '<button class="b" onclick="act(\'cat_refresh\',{},loadCat)">Обновить каталог</button>'+
+    (CAT.updates?'<button class="b gold" onclick="act(\'cat_upd_all\',{},loadCat)">Обновить всё ('+CAT.updates+')</button>':'')+'</div>';
+  h+='<div id="catjob" style="margin-bottom:14px">'+catJob()+'</div><div id="catgrid">'+catGrid()+'</div>';
+  h+='<div class="box" style="margin-top:24px"><h3>Источники каталога</h3><p class="dim">Формат — как у PS5 Payload Manager (PLK): JSON с полями name, payloads (и icons_url). Загрузка идёт по HTTPS с проверкой сертификата; если в каталоге есть SHA-256, файл проверяется. Добавляйте только источники, которым доверяете.</p><table><tr><th>Источник</th><th>Нагрузок</th><th>Обновлён</th><th></th></tr>'+
+    CAT.sources.map(function(s){return '<tr><td><b>'+esc(s.name||'—')+'</b>'+(s.default?' <span class="faint">(по умолчанию, PLK)</span>':'')+'<br><small class="dim" style="word-break:break-all">'+esc(s.url)+'</small>'+(s.err?'<br><small class="err">'+esc(s.err)+'</small>':'')+'</td><td>'+(s.enabled?s.count:'<span class="faint">выкл.</span>')+'</td><td class="dim">'+catAge(s.age)+'</td>'+
+      '<td style="white-space:nowrap"><button class="b sm" onclick="act(\'src_toggle\',{i:'+s.i+'},loadCat)">'+(s.enabled?'Выключить':'Включить')+'</button> <button class="b sm red" onclick="srcDel('+s.i+')">Удалить</button></td></tr>'}).join('')+'</table>'+
+    '<div class="row" style="margin-top:14px"><input id="srcurl" placeholder="https://example.com/payloads.json" style="flex:1;min-width:280px"><button class="b gold" onclick="srcAdd()">Добавить источник</button>'+
+    (CAT.sources.some(function(s){return s.default})?'':'<button class="b" onclick="srcAddDefault()">Вернуть каталог PLK</button>')+'</div>'+
+    '<label class="row" style="margin:10px 0 0"><input type="checkbox"'+(CAT.check_start?' checked':'')+' onchange="act(\'set\',{k:\'cat_check_start\',v:this.checked?1:0},loadCat)"> Проверять обновления при запуске Payloader (уведомление, если есть)</label></div>';
+  return h}
+function srcAdd(){var u=$('srcurl').value.trim();if(!/^https?:\/\/\S+$/i.test(u)){toast('Нужна ссылка http:// или https://',0);return}act('src_add',{url:u},loadCat)}
+function srcAddDefault(){act('src_add',{url:'https://itsplk.github.io/ps5-payloads-mirror/payloads_v2.json'},loadCat)}
+function srcDel(i){var s=CAT.sources[i];confirmDlg('Удалить источник '+(s.name||s.url)+'?','Скачанные нагрузки останутся в библиотеке.','Удалить',function(){act('src_del',{i:i},loadCat)})}
+function safeLink(u,t){return /^https?:\/\//i.test(u||'')?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'</a>':''}
+function catOpen(i){var it=CATV[i];if(!it)return;
+  var act1=it.queued?'<button class="b" disabled>В очереди…</button>':it.state==2?'<button class="b gold" onclick="catGet('+it.i+',0)">⬆ Обновить до '+esc(it.version)+'</button>':
+    it.state==1?'':'<button class="b gold" onclick="catGet('+it.i+',0)">⇩ Скачать</button><button class="b" onclick="catGet('+it.i+',1)">Скачать и запустить</button>';
+  var run=(it.state==1||it.state==2||it.state==3)&&it.path?'<button class="b'+(it.state==1?' gold':'')+'" onclick="catRun('+it.i+')">Запустить</button>':'';
+  dlg('<div class="det"><div class="cvb" style="width:220px;height:220px">'+catIcon(it)+'</div><div style="flex:1;min-width:300px"><h2>'+esc(it.name)+'</h2>'+
+    '<div class="gold">'+esc(it.category)+'</div><div class="dim">'+esc([it.version,it.author,it.date].filter(Boolean).join(' · '))+'</div>'+stBadge(it)+
+    '<p style="white-space:pre-wrap">'+(esc(it.desc)||'<span class="faint">Без описания</span>')+'</p>'+
+    '<div class="dim" style="font-size:15px">Файл: '+esc(it.filename)+(it.have_version&&it.state==2?'<br>Сейчас установлена: '+esc(it.have_version):'')+
+    (it.sha256?'<br>SHA-256: <span style="word-break:break-all">'+esc(it.sha256)+'</span>':'<br><span class="warn">Каталог не даёт SHA-256 — целостность не проверяется</span>')+
+    '<br>Источник: '+esc((CAT.sources[it.src]||{}).name||'')+(it.source?' · '+safeLink(it.source,'страница проекта'):'')+(it.details?' · '+safeLink(it.details,'подробнее'):'')+'</div></div></div>'+
+    '<div class="row" style="margin-top:18px">'+act1+run+'<button class="b" onclick="closeDlg()">Закрыть</button></div>')}
+function catGet(i,run){closeDlg();act('cat_get',{i:i,run:run?1:0},loadCat)}
+function catRun(i,force){var it=CAT.items[i];if(!it||!it.path)return;closeDlg();api('/api/do?'+qs({a:'launch',path:it.path,force:force?1:0})).then(function(r){
+  if(r.confirm){confirmDlg(it.name+' — уже работает или конфликт',r.confirm,'Запустить всё равно',function(){catRun(i,1)});return}
+  toast(r.msg,r.ok);load()})}
+/* ---------------- upload from PC ---------------- */
+var UPMODE=localStorage.getItem('pl_up')||'0';
+function upDlg(files){
+  dlg('<h2>Загрузить нагрузку с ПК</h2><p class="dim">Файлы .elf или .bin до 64 МБ. Можно просто перетащить их в окно браузера.</p>'+
+  '<div class="row"><input type="file" id="upf" accept=".elf,.bin" multiple></div>'+
+  '<div class="row"><label><input type="radio" name="um" value="0"'+(UPMODE=='0'?' checked':'')+'> Сохранить в библиотеку</label>'+
+  '<label><input type="radio" name="um" value="1"'+(UPMODE=='1'?' checked':'')+'> Сохранить и запустить</label>'+
+  '<label><input type="radio" name="um" value="2"'+(UPMODE=='2'?' checked':'')+'> Только запустить (не сохранять)</label></div>'+
+  '<div class="row"><button class="b" onclick="closeDlg()">Отмена</button><button class="b gold" id="upgo">Загрузить</button></div><div id="upst" class="dim"></div>');
+  $('upgo').onclick=function(){var f=files||$('upf').files,m=document.querySelector('input[name=um]:checked').value;UPMODE=m;localStorage.setItem('pl_up',m);if(!f||!f.length){toast('Выберите файл',0);return}upAll(Array.prototype.slice.call(f),m)}}
+function upAll(list,mode){if(!list.length){closeDlg();load();return}var f=list.shift();upOne(f,mode,'',function(){upAll(list,mode)})}
+function upOne(f,mode,pol,next){
+  if(!/\.(elf|bin)$/i.test(f.name)){toast(f.name+': нужен .elf или .bin',0);next();return}
+  if($('upst'))$('upst').textContent='Передача '+f.name+' ('+size(f.size)+')…';
+  fetch('/api/upload?'+qs({name:f.name,run:mode,policy:pol}),{method:'POST',headers:HDR,body:f}).then(function(r){return r.json()}).then(function(r){
+    if(r.dup){dlg('<h2>'+esc(f.name)+': такая нагрузка уже есть — '+esc(r.dup)+'</h2><p class="warn">Совпадают CRC32 и размер.</p><div class="row"><button class="b" id="n1">Пропустить</button><button class="b gold" id="y1">Загрузить всё равно</button></div>');
+      $('n1').onclick=next;$('y1').onclick=function(){upOne(f,mode,'anyway',next)};return}
+    if(r.clash){dlg('<h2>'+esc(f.name)+' уже есть в библиотеке</h2><p class="warn">Содержимое отличается (другая версия).</p><div class="row"><button class="b" id="n1">Пропустить</button><button class="b" id="r1">Заменить</button><button class="b gold" id="c1">Сохранить под новым именем</button></div>');
+      $('n1').onclick=next;$('r1').onclick=function(){upOne(f,mode,'replace',next)};$('c1').onclick=function(){upOne(f,mode,'copy',next)};return}
+    toast(r.msg||'Готово',r.ok);next()}).catch(function(){toast('Не удалось передать '+f.name,0);next()})}
+document.addEventListener('dragover',function(e){e.preventDefault()});
+document.addEventListener('drop',function(e){e.preventDefault();var f=e.dataTransfer&&e.dataTransfer.files;if(f&&f.length)upDlg(f)});
+/* ---------------- USB ---------------- */
+function rUsb(){
+  if(!S.usb.length)return '<div class="row"><button class="b" onclick="act(\'rescan\')">Искать снова</button></div><div class="empty">USB-нагрузки не найдены. Подключите флешку с папкой payloads (или файлами в корне).</div>';
+  return '<div class="row"><button class="b" onclick="act(\'rescan\')">Обновить</button><span class="dim">Найдено: '+S.usb.length+'</span></div><table><tr><th>Название</th><th>Источник</th><th>В библиотеке</th><th>Размер</th><th></th></tr>'+
+  S.usb.map(function(it,i){return '<tr><td>'+esc(it.title)+(it.title!=it.name?' <span class="faint">'+esc(it.name)+'</span>':'')+'</td><td class="dim">'+esc(it.src)+'</td><td class="warn">'+(it.inlib?'≡ '+esc(it.inlib):'')+'</td><td class="dim">'+size(it.size)+'</td>'+
+  '<td><button class="b sm" onclick="usbLaunch('+i+')">Запустить</button> <button class="b sm gold" onclick="imp('+i+',0)">Копировать</button> <button class="b sm" onclick="imp('+i+',1)">Переместить</button></td></tr>'}).join('')+'</table>'}
+function usbLaunch(i){act('launch',{path:S.usb[i].path,force:1})}
+function imp(i,mv,pol){var it=S.usb[i];api('/api/do?'+qs({a:'import',path:it.path,move:mv,policy:pol})).then(function(r){
+  if(r.dup){dlg('<h2>Такая нагрузка уже есть: '+esc(r.dup)+'</h2><p class="warn">Совпадают CRC32 и размер — это тот же файл.</p><div class="row"><button class="b" onclick="closeDlg()">Не импортировать</button><button class="b gold" onclick="closeDlg();imp('+i+','+mv+',\'anyway\')">Импортировать всё равно</button></div>');return}
+  if(r.clash){dlg('<h2>'+esc(it.name)+' уже есть во внутренней памяти</h2><p class="warn">Содержимое отличается (другая версия).</p><div class="row"><button class="b" onclick="closeDlg()">Отмена</button><button class="b" onclick="closeDlg();imp('+i+','+mv+',\'replace\')">Заменить</button><button class="b gold" onclick="closeDlg();imp('+i+','+mv+',\'copy\')">Сохранить под новым именем</button></div>');return}
+  toast(r.msg,r.ok);load()})}
+/* ---------------- autoload ---------------- */
+function rAuto(){
+  var P=S.profiles[S.active]||{name:'',items:[]};
+  var h='<div class="row">'+S.profiles.map(function(p,i){return '<button class="chip'+(i==S.active?' on':'')+'" onclick="act(\'prof_switch\',{i:'+i+'})">'+esc(p.name)+' ('+p.items.length+')</button>'}).join('')+'</div>';
+  h+='<div class="row"><button class="b gold" onclick="act(\'chain_run\')">▶ Запустить «'+esc(P.name)+'»</button><button class="b" onclick="profName(\'prof_new\')">Новый профиль</button><button class="b" onclick="profName(\'prof_copy\')">Копия</button><button class="b" onclick="profName(\'prof_rename\')">Переименовать</button>'+
+     '<button class="b red" onclick="confirmDlg(\'Удалить профиль «'+esc(P.name).replace(/'/g,'')+'»?\',\'Сами нагрузки не удаляются.\',\'Удалить\',function(){act(\'prof_delete\')})">Удалить профиль</button>'+
+     '<button class="b gold" onclick="act(\'cfg_store\')">💾 Сохранить</button></div>';
+  h+='<div class="row"><label><input type="checkbox" '+(S.cfg.autoload_enabled?'checked':'')+' onchange="act(\'set\',{k:\'autoload_enabled\',v:this.checked?1:0})"> Запускать активный профиль при старте Payloader</label> · отсчёт <input type="number" min="0" max="30" value="'+S.cfg.autoload_delay+'" onchange="act(\'set\',{k:\'autoload_delay\',v:this.value})"> с</div>';
+  if(!P.items.length)return h+'<div class="empty">Профиль «'+esc(P.name)+'» пуст. В Библиотеке откройте нагрузку → «В профиль».</div>';
+  h+='<table><tr><th>№</th><th>Нагрузка</th><th>Пауза, с</th><th>Потом ждать</th><th>Процесс / порт</th><th>Таймаут, с</th><th>Пропуск</th><th>Загрузчик</th><th></th></tr>';
+  P.items.forEach(function(c,i){
+    h+='<tr><td class="gold">'+(i+1)+'</td><td'+(c.exists?'':' class="err"')+'>'+esc(c.name)+(c.exists?'':'<br><small>файл не найден</small>')+'</td>'+
+    '<td><input type="number" step="0.25" min="0" max="60" value="'+(c.delay/1000)+'" onchange="stepSet('+i+',{delay:Math.round(this.value*1000)})"></td>'+
+    '<td><select onchange="stepSet('+i+',{wait:this.value})"><option value="0"'+(c.wait==0?' selected':'')+'>Ничего</option><option value="1"'+(c.wait==1?' selected':'')+'>Процесс</option><option value="2"'+(c.wait==2?' selected':'')+'>Порт</option></select></td>'+
+    '<td>'+(c.wait==1?'<input list="pl" placeholder="'+esc(c.name.replace(/\.[^.]*$/,''))+'" value="'+esc(c.proc)+'" onchange="stepSet('+i+',{proc:this.value})" style="width:200px">':c.wait==2?'<input type="number" min="1" max="65535" value="'+c.wport+'" onchange="stepSet('+i+',{wport:this.value})">':'<span class="faint">—</span>')+'</td>'+
+    '<td>'+(c.wait?'<input type="number" min="1" max="120" value="'+c.timeout+'" onchange="stepSet('+i+',{timeout:this.value})">':'')+'</td>'+
+    '<td>'+(c.wait?'<input type="checkbox" '+(c.skip?'checked':'')+' onchange="stepSet('+i+',{skip:this.checked?1:0})">':'')+'</td>'+
+    '<td class="dim">:'+esc(portName(c.port))+'</td>'+
+    '<td><button class="b sm" title="Выше" onclick="act(\'step_move\',{i:'+i+',d:-1})">↑</button> <button class="b sm" title="Ниже" onclick="act(\'step_move\',{i:'+i+',d:1})">↓</button> '+
+    '<button class="b sm" title="Только этот шаг" onclick="act(\'chain_run\',{only:'+i+'})">▶</button> <button class="b sm" title="С этого шага" onclick="act(\'chain_run\',{start:'+i+'})">⏩</button> '+
+    '<button class="b sm red" title="Убрать" onclick="act(\'step_remove\',{i:'+i+'})">✕</button></td></tr>'});
+  h+='</table><datalist id="pl">'+PROCS.filter(function(p){return !p.crit}).map(function(p){return '<option value="'+esc(p.name)+'">'}).join('')+'</datalist>';
+  h+='<p class="faint">«Потом ждать»: следующий шаг начнётся, когда появится процесс или откроется порт. «Пропуск»: если это уже выполнено до запуска, шаг не запускается повторно.</p>';
+  if(!PROCS.length)loadProcs(true);
+  return h}
+function stepSet(i,o){
+  /* Update local state in place and save to the backend WITHOUT a full re-render,
+     so the field the user is editing is not destroyed (which lost edits when you
+     switched tabs). Only re-render when the "wait" kind changes the row layout. */
+  var it=S.profiles[S.active].items[i],relayout=('wait' in o);
+  if('delay' in o)it.delay=o.delay;
+  if('wait' in o)it.wait=+o.wait;
+  if('wport' in o)it.wport=+o.wport;
+  if('timeout' in o)it.timeout=+o.timeout;
+  if('skip' in o)it.skip=+o.skip;
+  if('proc' in o)it.proc=o.proc;
+  o.i=i;o.a='step_set';
+  api('/api/do?'+qs(o)).then(function(r){if(r&&r.msg&&!r.ok)toast(r.msg,0)}).catch(function(){});
+  if(relayout&&TAB=='auto')render();
+}
+function profName(a){var P=S.profiles[S.active];
+  dlg('<h2>'+{prof_new:'Новый профиль',prof_copy:'Копия профиля',prof_rename:'Переименовать профиль'}[a]+'</h2><div class="row"><input id="pn" style="flex:1" value="'+(a=='prof_rename'?esc(P.name):'')+'" placeholder="Название"></div><div class="row">'+
+  S.names.map(function(n){return '<button class="chip" onclick="$(\'pn\').value=this.textContent">'+esc(n)+'</button>'}).join('')+'</div><div class="row"><button class="b" onclick="closeDlg()">Отмена</button><button class="b gold" id="ok">Готово</button></div>');
+  $('ok').onclick=function(){var n=$('pn').value.trim();if(!n)return;closeDlg();act(a,{name:n})}}
+/* ---------------- processes ---------------- */
+function loadProcs(quiet){return api('/api/procs').then(function(p){PROCS=p;if(TAB=='proc'||(TAB=='auto'&&!quiet))render()})}
+function rProc(){
+  return '<div class="row"><button class="b" onclick="loadProcs()">Обновить</button><span class="dim">Процессов: '+PROCS.length+'</span></div><table><tr><th>PID</th><th>Имя</th><th></th></tr>'+
+  PROCS.map(function(p){return '<tr><td class="gold">'+p.pid+'</td><td>'+esc(p.name)+'</td><td>'+(p.crit?'<span class="faint">системный</span>':'<button class="b sm red" onclick="killP('+p.pid+',\''+esc(p.name).replace(/'/g,'')+'\')">Завершить</button>')+'</td></tr>'}).join('')+'</table>'}
+function killP(pid,name){var go=function(){act('kill',{pid:pid},function(){setTimeout(loadProcs,300)})};if(S.cfg.confirm_kill)confirmDlg('Завершить '+name+' (PID '+pid+')?','','Завершить',go);else go()}
+/* ---------------- system ---------------- */
+function loadSys(){return api('/api/sys').then(function(s){SYS=s;if(TAB=='sys')render()})}
+function tcol(t){return t<0?'faint':t<70?'ok':t<85?'warn':'err'}
+function rSys(){
+  if(!SYS)return '<div class="empty">Загрузка…</div>';
+  var s=SYS,st=function(v){return v>0?'<span class="ok">работает</span>':v<0?'<span class="err">нет</span>':'<span class="faint">не проверен</span>'};
+  var h='<div class="row"><button class="b" onclick="act(\'check_loaders\',{},loadSys)">Проверить загрузчики</button><button class="b" onclick="loadSys()">Обновить</button></div><div class="cards2">';
+  h+='<div class="box"><h3>Консоль</h3><div class="kv">Модель<b>'+esc(s.model)+'</b></div><div class="kv">Прошивка<b class="gold">'+esc(s.fw)+'</b></div>'+
+     '<div class="kv">OnionHEN<b>'+(s.hen_ver?esc(s.hen_ver)+' <span class="faint">('+esc(s.hen_src)+')</span>':esc(s.hen_src||'не найден'))+'</b></div>'+
+     '<div class="kv">Процесс OnionHEN<b class="'+(s.hen_running?'ok':'warn')+'">'+(s.hen_running?'найден':'не найден')+'</b></div>'+
+     '<div class="kv">Загрузчик OnionHEN :9020<b>'+st(s.onion_loader)+'</b></div><div class="kv">elfldr :9021<b>'+st(s.elfldr)+'</b></div></div>';
+  h+='<div class="box"><h3>Температура</h3>'+[['CPU',s.cpu],['SoC',s.soc]].map(function(x){return '<div class="kv">'+x[0]+'<b class="'+tcol(x[1])+'">'+(x[1]<0?'нет данных':x[1]+' °C')+'</b></div><div class="bar"><div style="width:'+Math.max(0,Math.min(100,x[1]))+'%"></div></div>'}).join('')+'</div>';
+  h+='<div class="box"><h3>Свободное место</h3>'+(s.disks.length?s.disks.map(function(d){var u=100-d.free*100/d.total;return '<div class="kv">'+esc(d.label)+'<b>'+bytes(d.free)+' из '+bytes(d.total)+'</b></div><div class="bar"><div style="width:'+u+'%"></div></div>'}).join(''):'<span class="faint">нет данных</span>')+'</div>';
+  h+='<div class="box"><h3>Payloader</h3><div class="kv">Версия<b class="gold">'+esc(S.version)+'</b></div><div class="kv">Автор<b class="gold">BY_ChrisNWO</b></div><div class="kv">Нагрузок<b>'+s.nlib+' (дублей: '+s.ndups+')</b></div><div class="kv">Профилей<b>'+s.nprof+'</b></div><div class="kv">Запусков всего<b>'+s.launches+'</b></div><div class="kv">Веб-интерфейс<b class="ok">'+esc(S.web_url)+'</b></div><div class="kv">IP консоли<b>'+esc(S.ip||'нет сети')+'</b></div><div class="kv">Работает<b>'+Math.floor(s.uptime/60)+' мин</b></div></div>';
+  h+='</div>'+diskBox();
+  h+='<div class="box" style="margin-top:20px"><h3>Очистка консоли</h3><div class="row"><span class="dim" style="flex:1">Мусор, следы удалённых игр, недокачанные файлы, установщики уже установленных игр — во вкладке «Очистка».</span><button class="b gold" onclick="setTab(\'clean\');cleanScan()">Открыть очистку</button></div></div>';
+  return h}
+var CLEANRES=null,CLEANBUSY=0,CLOPEN={};
+var CLGROUPS=[['Временные файлы',1],['Временные файлы системы (загрузки, запись, телеметрия)',1],['Кэш картинок Магазина',1],['Отчёты об ошибках',1],['Сведения об играх на USB-дисках',1],['Дамп сбоя',1],['Недокачанный файл',1],['Большой журнал',1],['Журнал Payloader',1],['Установщик уже установленного',1],
+  ['Следы удалённой игры (метаданные, плитка)',0],['Обновление без игры',0],['Дополнения без игры',0],['Остатки папки игры',0],['Данные установки удалённой игры',0],['Ярлык программы без файлов',0],['Данные приложения без приложения',0],['Сведения о дополнениях удалённых игр',0],['Настройки «Поделиться» удалённых игр',0],['Файл обновления системы',0],['Старый временный файл',0]];
+function clGroups(){var g={},order=[];CLEAN.items.forEach(function(it){if(!g[it.label]){g[it.label]={label:it.label,items:[],size:0,safe:0,sel:0,selsize:0};order.push(it.label)}var x=g[it.label];x.items.push(it);x.size+=it.size;if(it.def)x.safe++;if(CLEAN.sel[it.i]){x.sel++;x.selsize+=it.size}});
+  var rank=function(l){for(var k=0;k<CLGROUPS.length;k++)if(CLGROUPS[k][0]==l)return k;return 99};order.sort(function(a,b){return rank(a)-rank(b)});return order.map(function(l){return g[l]})}
+function clToggleGroup(label,on){CLEAN.items.forEach(function(it){if(it.label==label){if(on)CLEAN.sel[it.i]=1;else delete CLEAN.sel[it.i]}});render()}
+function clToggleItem(i,on){if(on)CLEAN.sel[i]=1;else delete CLEAN.sel[i];render()}
+function rClean(){
+  var h='<div class="box" style="text-align:center;padding:28px"><h2 style="margin:0 0 8px;color:var(--hi);font-weight:normal">Очистка консоли</h2>'+
+    '<p class="dim" style="max-width:900px;margin:0 auto 18px">Как чистильщик на ПК: найти мусор, посмотреть, что нашлось, и очистить одной кнопкой. Игры, сохранения, снимки, настройки и системные папки не трогаются никогда. Отмеченное «безопасно» ничему не нужно; «проверьте» — посмотрите сами.</p>';
+  if(CLEANBUSY)return h+'<div class="gold" style="font-size:22px">'+(CLEANBUSY==1?'Ищу мусор…':'Очищаю…')+'</div></div>';
+  if(CLEANRES)h+='<div style="font-size:26px;margin-bottom:10px" class="'+(CLEANRES.ok?'ok':'warn')+'">'+(CLEANRES.done?'Освобождено '+bytes(CLEANRES.freed):'')+'</div><div class="dim" style="margin-bottom:14px">'+esc(CLEANRES.msg)+'</div>';
+  if(!CLEAN)return h+'<button class="b gold" style="font-size:24px;padding:16px 40px" onclick="cleanScan()">🔍 Найти мусор</button></div>';
+  var G=clGroups(),total=0,selsz=0,seln=0,safe=0;G.forEach(function(g){total+=g.size;selsz+=g.selsize;seln+=g.sel;CLEAN.items.forEach(function(){});});
+  CLEAN.items.forEach(function(it){if(it.def)safe+=it.size});
+  if(!G.length)return h+'<div class="ok" style="font-size:24px">Мусора не найдено — консоль чистая ✓</div><div class="row" style="justify-content:center;margin-top:16px"><button class="b" onclick="cleanScan()">Искать снова</button></div></div>';
+  h+='<div style="font-size:24px">Найдено <b class="gold">'+bytes(total)+'</b>, из них безопасно удалить <b class="ok">'+bytes(safe)+'</b></div>'+
+    '<div class="row" style="justify-content:center;margin-top:18px"><button class="b gold" style="font-size:24px;padding:16px 40px" onclick="clClean()"'+(seln?'':' disabled')+'>🧹 Очистить ('+bytes(selsz)+')</button>'+
+    '<button class="b" onclick="cleanScan()">Искать снова</button><button class="b sm" onclick="cleanMark(1)">Только безопасное</button><button class="b sm" onclick="cleanMark(0)">Снять всё</button></div></div>';
+  h+='<div class="box" style="margin-top:16px"><table><tr><th></th><th>Категория</th><th>Найдено</th><th>Размер</th><th></th></tr>'+G.map(function(g){
+    var all=g.sel==g.items.length,some=g.sel>0&&!all,key=esc(g.label).replace(/'/g,'');
+    var row='<tr><td><input type="checkbox" '+(all?'checked':'')+' onchange="clToggleGroup(this.dataset.l,this.checked)" data-l="'+esc(g.label)+'"'+(some?' style="outline:2px solid var(--acc)"':'')+'></td>'+
+      '<td><b>'+esc(g.label)+'</b> '+(g.safe==g.items.length?'<span class="bd" style="color:var(--ok);border-color:var(--ok)">безопасно</span>':g.safe?'<span class="bd">частично безопасно</span>':'<span class="bd w">проверьте</span>')+
+      '<br><small class="dim">'+esc(g.items[0].reason||'')+'</small></td><td class="dim">'+g.items.length+'</td><td><b>'+bytes(g.size)+'</b></td>'+
+      '<td><button class="b sm" onclick="CLOPEN[this.dataset.l]=!CLOPEN[this.dataset.l];render()" data-l="'+esc(g.label)+'">'+(CLOPEN[g.label]?'Скрыть':'Подробнее')+'</button></td></tr>';
+    if(CLOPEN[g.label])row+=g.items.map(function(it){var gid=it.id&&/^[A-Z]{4}[0-9]{5}$/.test(it.id);
+      return '<tr><td style="padding-left:28px"><input type="checkbox" '+(CLEAN.sel[it.i]?'checked':'')+' onchange="clToggleItem('+it.i+',this.checked)"></td><td colspan="2" style="font-size:15px">'+
+      (gid?esc(it.name||'')+' <span class="faint">'+esc(it.id)+'</span>':'<span style="word-break:break-all">'+esc(it.path)+'</span>')+'<br><small class="dim">'+esc(it.reason||'')+'</small>'+
+      (it.warn?'<br><small class="warn">ShadowMount найден: проверьте, что игра не смонтирована из образа</small>':'')+'</td><td class="dim">'+bytes(it.size)+'</td><td></td></tr>'}).join('');
+    return row}).join('')+'</table>'+
+    '<div class="row" style="margin-top:14px"><button class="b" onclick="tileDlg()">Удалить ярлык по Title ID…</button><span class="faint">Для плитки, которую не удаётся убрать из меню PS5.</span></div></div>';
+  return h}
+function clClean(){var sel=[],games=0,sz=0;CLEAN.items.forEach(function(it){if(CLEAN.sel[it.i]){sel.push(it.i);sz+=it.size;if(!it.def)games++}});if(!sel.length)return;
+  confirmDlg('Очистить '+bytes(sz)+'?',games?'Среди отмеченного есть пункты «проверьте» ('+games+'). Удаление необратимо.':'Удаляется только безопасное. Удаление необратимо.','Очистить',function(){
+    CLEANBUSY=2;render();api('/api/do?'+qs({a:'clean',gen:CLEAN.gen,sel:sel.join(',')})).then(function(r){CLEANBUSY=0;CLEANRES=r;toast(r.msg,r.ok);cleanScan(1)}).catch(function(){CLEANBUSY=0;render()})})}
+var CLEAN=null,DISK=null,diskTimer=null,DISKALL=0;
+var DKCOL=['var(--acc)','#9a7b2c','#6fa8dc','#93c47d','#e69138','#c27ba0','#76a5af','var(--err)','#a88f6a','#5a5a5a'];
+function loadDisk(){return api('/api/disk').then(function(d){DISK=d;if(TAB=='sys'){var b=$('diskbox');if(b)b.outerHTML=diskBox();else render()}
+  if(d.running&&!diskTimer)diskTimer=setInterval(function(){loadDisk().then(function(){if(!DISK.running){clearInterval(diskTimer);diskTimer=null}})},1000)})}
+function diskScan(){act('disk_scan',{},function(){setTimeout(loadDisk,300)})}
+function diskBox(){
+  var h='<div class="box" id="diskbox" style="margin-top:20px"><h3>Место на диске</h3>';
+  if(!DISK){setTimeout(loadDisk,0);return h+'<div class="faint">Загрузка…</div></div>'}
+  var d=DISK;
+  h+='<div class="row"><button class="b gold" onclick="diskScan()"'+(d.running?' disabled':'')+'>'+(d.time?'Анализировать заново':'Анализировать')+'</button>'+
+    (d.running?'<span class="dim">Идёт анализ: '+esc(d.cur)+' · файлов: '+d.files+'</span><button class="b sm red" onclick="act(\'disk_cancel\',{},loadDisk)">Стоп</button>':
+     d.time?'<span class="dim">Анализ от '+when(d.time)+' · '+d.files+' файлов · '+(d.ms/1000).toFixed(1)+' с</span>':'<span class="dim">Посчитает, что занимает место: игры (с патчами и дополнениями), записи, сохранения, кэш, нагрузки, следы удалённых игр.</span>')+'</div>';
+  if(!d.time)return h+'</div>';
+  var all=0;d.kinds.forEach(function(k){all+=k.size});
+  var disk=(d.disks||[])[0];
+  if(disk){var used=disk.total-disk.free;
+    h+='<div class="kv">'+esc(disk.label)+'<b>занято '+bytes(used)+' из '+bytes(disk.total)+' · свободно '+bytes(disk.free)+'</b></div>'}
+  var base=disk?disk.total:all||1;
+  h+='<div style="display:flex;height:26px;border:1px solid var(--dk);margin:6px 0 10px;background:var(--panel2)">'+d.kinds.filter(function(k){return k.size>0}).map(function(k){
+    return '<div title="'+esc(k.name)+': '+bytes(k.size)+'" style="width:'+(k.size*100/base).toFixed(2)+'%;background:'+DKCOL[k.k]+'"></div>'}).join('')+'</div>';
+  h+='<div class="row" style="gap:18px">'+d.kinds.filter(function(k){return k.size>0}).map(function(k){
+    return '<span><i style="display:inline-block;width:12px;height:12px;background:'+DKCOL[k.k]+';margin-right:6px"></i>'+esc(k.name)+' <b>'+bytes(k.size)+'</b></span>'}).join('')+'</div>';
+  var rows=DISKALL?d.items:d.items.slice(0,25);
+  h+='<table><tr><th>Что</th><th>Где</th><th>Игра / приложение</th><th>Патч</th><th>Дополнения</th><th>Всего</th></tr>'+rows.map(function(it){
+    var g=it.kind<2||it.kind==7;
+    return '<tr><td>'+esc(it.name||it.id)+((it.kind<2||it.kind==7)&&it.name?' <span class="faint">'+esc(it.id)+'</span>':'')+(it.kind==7?' <span class="warn">следы удалённой игры</span>':'')+'</td><td class="dim">'+esc(it.where)+'</td>'+
+      '<td class="dim">'+(g&&it.app?bytes(it.app):'')+'</td><td class="dim">'+(g&&it.patch?bytes(it.patch):'')+'</td><td class="dim">'+(g&&it.addcont?bytes(it.addcont):'')+'</td>'+
+      '<td><div style="display:flex;align-items:center;gap:8px"><div style="width:120px;height:10px;background:var(--panel2)"><div style="height:100%;width:'+Math.min(100,it.total*100/(d.items[0].total||1))+'%;background:'+DKCOL[it.kind]+'"></div></div><b>'+bytes(it.total)+'</b></div></td></tr>'}).join('')+'</table>';
+  if(d.items.length>25)h+='<div class="row" style="margin-top:10px"><button class="b sm" onclick="DISKALL=!DISKALL;$(\'diskbox\').outerHTML=diskBox()">'+(DISKALL?'Показать первые 25':'Показать все ('+d.items.length+')')+'</button></div>';
+  h+='<div class="row" style="margin-top:14px"><button class="b gold" onclick="setTab(\'clean\');cleanScan()">🧹 Очистить лишнее</button>'+(d.kinds[7].size>0?'<span class="warn">Следы удалённых игр: '+bytes(d.kinds[7].size)+'</span>':'')+'</div>';
+  return h+'</div>'}
+function tileDlg(){dlg('<h2>Удалить ярлык по Title ID</h2><p class="dim">Для плитки, которую не удаётся убрать из меню PS5. Title ID — 4 латинские буквы и 5 цифр, например FPSM00001 (виден в «Информации» о плитке или в журнале). Системные приложения и установленные игры так удалить нельзя.</p>'+
+  '<div class="row"><input id="tid" maxlength="9" placeholder="FPSM00001" style="text-transform:uppercase;width:200px"></div><div class="row"><button class="b" onclick="closeDlg()">Отмена</button><button class="b red" id="tgo">Удалить ярлык</button></div>');
+  $('tgo').onclick=function(){var id=$('tid').value.trim().toUpperCase();if(!/^[A-Z]{4}[0-9]{5}$/.test(id)){toast('Нужно 4 буквы и 5 цифр',0);return}
+    closeDlg();confirmDlg('Удалить ярлык '+id+'?','Плитка будет удалена службой Sony вместе с её метаданными.','Удалить',function(){act('tile_remove',{id:id},function(){if(CLEAN)cleanScan()})})}}
+function cleanScan(keep){if(!keep)CLEANRES=null;CLEANBUSY=1;if(TAB=='clean')render();api('/api/clean_scan').then(function(c){CLEANBUSY=0;CLEAN=c;CLEAN.sel={};c.items.forEach(function(it){if(it.def)CLEAN.sel[it.i]=1});render();cleanTot()}).catch(function(){CLEANBUSY=0;render()})}
+function cleanTot(){if(!CLEAN||!$('cltot'))return;var t=0;CLEAN.items.forEach(function(it){if(CLEAN.sel[it.i])t+=it.size});$('cltot').textContent='Отмечено: '+bytes(t)}
+function cleanTable(){
+  if(!CLEAN)return '<div class="faint">Нажмите «Сканировать».</div>';
+  if(!CLEAN.items.length)return '<div class="ok">Мусора и следов удалённых игр не найдено.</div>';
+  var safe=0,ssize=0;CLEAN.items.forEach(function(it){if(it.def){safe++;ssize+=it.size}});
+  return '<div class="row"><button class="b gold" onclick="cleanSafe()">Очистить всё безопасное ('+safe+', '+bytes(ssize)+')</button><button class="b sm" onclick="cleanMark(1)">Отметить безопасное</button><button class="b sm" onclick="cleanMark(0)">Снять все</button></div>'+
+  '<table><tr><th></th><th>Что</th><th>Почему</th><th>Размер</th></tr>'+CLEAN.items.map(function(it){
+    var gid=it.id&&/^[A-Z]{4}[0-9]{5}$/.test(it.id);
+    var what=gid?(esc(it.name||'')+' <span class="faint">'+esc(it.id)+'</span>'):(it.name?'<span style="word-break:break-all">'+esc(it.name)+'</span><br>':'')+'<small class="faint" style="word-break:break-all">'+esc(it.path)+'</small>';
+    return '<tr><td><input type="checkbox" '+(CLEAN.sel[it.i]?'checked':'')+' onchange="CLEAN.sel['+it.i+']=this.checked?1:0;cleanTot()"></td>'+
+    '<td><b>'+esc(it.label)+'</b> '+(it.def?'<span class="bd" style="color:var(--ok);border-color:var(--ok)">безопасно</span>':'<span class="bd w">проверьте</span>')+'<br>'+what+
+    (it.warn?'<br><small class="warn">ShadowMount найден: проверьте, что эта игра не смонтирована из образа</small>':'')+'</td>'+
+    '<td class="dim" style="font-size:15px">'+esc(it.reason||'')+'</td><td class="dim">'+bytes(it.size)+'</td></tr>'}).join('')+'</table>'}
+function cleanMark(on){CLEAN.sel={};if(on)CLEAN.items.forEach(function(it){if(it.def)CLEAN.sel[it.i]=1});render()}
+function cleanSafe(){var sel=[];CLEAN.items.forEach(function(it){if(it.def)sel.push(it.i)});if(!sel.length){toast('Безопасного мусора нет',1);return}
+  confirmDlg('Очистить всё безопасное ('+sel.length+')?','Удаляются только файлы, которые ничему не нужны: временные, дампы сбоев, недокачанное, старые большие журналы, установщики уже установленных игр, следы удалённых игр. Игры, сохранения, настройки и браузер не трогаются.','Очистить',function(){
+    api('/api/do?'+qs({a:'clean',gen:CLEAN.gen,sel:sel.join(',')})).then(function(r){toast(r.msg,r.ok);cleanScan();loadSys()})})}
+function cleanRun(){var sel=[];CLEAN.items.forEach(function(it){if(CLEAN.sel[it.i])sel.push(it.i)});if(!sel.length){toast('Ничего не отмечено',0);return}
+  var games=CLEAN.items.filter(function(it){return CLEAN.sel[it.i]&&it.id}).length;
+  confirmDlg('Удалить отмеченное ('+sel.length+')?',games?'Среди отмеченного есть следы игр ('+games+'). Удаление необратимо.':'Удаление необратимо.','Удалить',function(){
+    api('/api/do?'+qs({a:'clean',gen:CLEAN.gen,sel:sel.join(',')})).then(function(r){toast(r.msg,r.ok);cleanScan();loadSys()})})}
+/* ---------------- log ---------------- */
+function loadLog(){return api('/api/log').then(function(l){LOG=l;if(TAB=='log')render()})}
+function rLog(){var c={e:'err',w:'warn',o:'ok',g:'gold',d:'dim'};
+  return '<div class="row"><button class="b" onclick="loadLog()">Обновить</button><span class="faint">/data/payloader/payloader.log</span></div><div class="log">'+(LOG.length?LOG.slice().reverse().map(function(l){return '<div class="'+c[l.k]+'">'+esc(l.t)+'</div>'}).join(''):'<div class="empty">Журнал пуст</div>')+'</div>'}
+/* ---------------- settings ---------------- */
+function sw(k,label,help){return '<div class="set"><div>'+label+'<div class="h">'+help+'</div></div><input type="checkbox" '+(S.cfg[k]?'checked':'')+' onchange="act(\'set\',{k:\''+k+'\',v:this.checked?1:0})"></div>'}
+function num(k,label,help,min,max,mul){mul=mul||1;return '<div class="set"><div>'+label+'<div class="h">'+help+'</div></div><input type="number" min="'+min+'" max="'+max+'" step="'+(mul>1?0.25:1)+'" value="'+(S.cfg[k]/mul)+'" onchange="act(\'set\',{k:\''+k+'\',v:Math.round(this.value*'+mul+')})"></div>'}
+function portSet(k,label){var v=S.cfg[k];return '<div class="set"><div>'+label+'<div class="h">Авто: загрузчик OnionHEN :9020, если поднят, иначе elfldr :9021.</div></div><div><select onchange="if(this.value!=\'-1\')act(\'set\',{k:\''+k+'\',v:this.value});else this.nextElementSibling.style.display=\'\'"><option value="0"'+(v==0?' selected':'')+'>Авто 9020→9021</option><option value="9020"'+(v==9020?' selected':'')+'>9020</option><option value="9021"'+(v==9021?' selected':'')+'>9021</option><option value="-1"'+(v&&v!=9020&&v!=9021?' selected':'')+'>Свой…</option></select> <input type="number" min="1" max="65535" value="'+(v||'')+'" style="'+(v&&v!=9020&&v!=9021?'':'display:none')+'" onchange="act(\'set\',{k:\''+k+'\',v:this.value})"></div></div>'}
+function rSet(){var c=S.cfg;
+  return '<div class="row" style="margin-bottom:14px"><button class="b gold" onclick="act(\'cfg_store\')">💾 Сохранить настройки</button><span class="dim" style="margin-left:10px">Настройки и профили сохраняются автоматически; кнопка записывает их на диск принудительно.</span></div>'+
+  '<div class="set"><div>Тема оформления<div class="h">Чёрное золото — основная.</div></div><select onchange="act(\'set\',{k:\'theme\',v:this.value})">'+S.themes.map(function(t,i){return '<option value="'+i+'"'+(i==c.theme?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></div>'+
+  sw('autoload_enabled','Автозагрузка при старте','Запускать активный профиль при запуске Payloader.')+
+  num('autoload_delay','Отсчёт перед автозагрузкой, с','Можно отменить или выбрать другой профиль.',0,30)+
+  num('seq_delay_ms','Пауза для новых шагов, с','Фиксированная пауза перед новым шагом цепочки.',0,30,1000)+
+  num('wait_timeout','Таймаут ожидания условия, с','Сколько ждать процесса/порта.',1,120)+
+  '<div class="set"><div>Если условие не выполнено<div class="h">Продолжить цепочку или остановить её.</div></div><select onchange="act(\'set\',{k:\'on_fail_stop\',v:this.value})"><option value="0"'+(c.on_fail_stop?'':' selected')+'>Продолжить</option><option value="1"'+(c.on_fail_stop?' selected':'')+'>Остановить цепочку</option></select></div>'+
+  sw('skip_running','Пропускать уже запущенные','Не запускать повторно, если процесс уже есть или порт уже открыт.')+
+  sw('clean_start','Очищать безопасный мусор при запуске','Всё, что во вкладке «Очистка» помечено «безопасно». «Проверьте» не трогается.')+
+  '<p class="dim" style="margin:12px 0 0">Порт загрузчика — это порт elfldr, через который консоль принимает файл нагрузки (9021, так же отправляют PLK и другие менеджеры). Свои рабочие порты (FTP 2121, веб-серверы и т. д.) нагрузка открывает сама после запуска, Payloader их не меняет.</p>'+
+  portSet('port_elf','Загрузчик для .elf (куда отправлять)')+portSet('port_bin','Загрузчик для .bin (куда отправлять)')+
+  sw('exit_after_launch','Сворачивать экран после запуска','Закрывать экранный интерфейс после успешного запуска.')+
+  sw('scan_usb_root','Искать в корне USB','Помимо папки payloads, показывать .elf/.bin из корня флешки.')+
+  sw('confirm_kill','Подтверждать завершение процессов','Спрашивать перед kill.')+
+  sw('web_lan','Веб-интерфейс: доступ из сети','Сейчас: '+esc(S.web_url)+(S.ip?' · IP консоли '+esc(S.ip):'')+'. ВКЛ — открыть с ПК/телефона по http://'+esc(S.ip||'IP-консоли')+':'+S.web_port+' (любой в вашей сети сможет управлять Payloader).')+
+  '<div class="set"><div>Резервная копия на USB<div class="h">Папка payloader_backup на первой доступной флешке + датированная копия.</div></div><div><button class="b" onclick="act(\'backup\',{payloads:0})">Настройки</button> <button class="b gold" onclick="act(\'backup\',{payloads:1})">Настройки + нагрузки</button></div></div>'+
+  '<div class="set"><div>Восстановить с USB<div class="h">В одно нажатие. Нагрузки, которые уже есть на консоли, не перезаписываются.</div></div><button class="b" onclick="confirmDlg(\'Восстановить настройки с USB?\',\'Текущие настройки заменятся.\',\'Восстановить\',function(){act(\'restore\')})">Восстановить</button></div>'+
+  '<div class="set"><div>Иконка «Payloader BY_ChrisNWO» в «Медиа»<div class="h">Установить заново, если пропала, или удалить.</div></div><button class="b" onclick="act(\'reinstall\')">Установить заново</button><button class="b red" onclick="confirmDlg(\'Удалить иконку Payloader?\',\'Payloader продолжит работать, веб-интерфейс будет доступен по адресу. Иконка не вернётся сама, пока не нажмёте «Установить заново».\',\'Удалить\',function(){act(\'icon_remove\')})">Удалить иконку</button></div>'+
+  '<div class="set"><div>Выгрузить Payloader<div class="h">Остановить фоновую работу. Иконка перестанет открываться до следующего запуска нагрузки.</div></div><button class="b red" onclick="confirmDlg(\'Выгрузить Payloader?\',\'\',\'Выгрузить\',function(){act(\'unload\')})">Выгрузить</button></div>'+
+  '<p class="faint">Payloader '+esc(S.version)+' · BY_ChrisNWO · веб-интерфейс 127.0.0.1:8085</p>'}
+/* ---------------- chain progress ---------------- */
+var chainTimer=null,wasRunning=false;
+function chainUI(c){
+  $('chainbar').style.display=c.running?'block':'none';
+  $('foot').style.display=c.running?'none':'block';
+  if(c.running){$('chmsg').textContent=(c.prof?'«'+c.prof+'» · ':'')+(c.msg||'');$('chp').style.width=(c.frac<0?100:c.frac/10)+'%';$('chp').style.opacity=c.frac<0?0.4:1}
+  if(c.running&&!chainTimer)chainTimer=setInterval(function(){api('/api/chain').then(function(x){chainUI(x);if(!x.running){clearInterval(chainTimer);chainTimer=null;if(x.result)toast(x.result,!x.failed);load()}})},700);
+}
+document.addEventListener('keydown',function(e){if(e.key=='Escape')closeDlg()});
+$('ov').addEventListener('click',function(e){if(e.target.id=='ov')closeDlg()});
+setInterval(function(){if(TAB=='sys')loadSys();if(TAB=='log')loadLog()},2500);
+setInterval(function(){if(TAB=='cat'&&!catTimer&&$('ov').style.display!='flex')loadCat()},15000);
+setInterval(function(){if($('ov').style.display!='flex'&&!(document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName)))load()},6000);
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('/sw.js').catch(function(){})}catch(e){}}
+load().then(function(){if(TAB=='proc')loadProcs();if(TAB=='sys')loadSys();if(TAB=='log')loadLog()});
+</script>
+</body>
+</html>
